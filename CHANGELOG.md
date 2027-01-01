@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- The plugin listing and the English README are now in English only. The app is unchanged: it still follows Orca's language, English or Chinese.
+
 ## 1.0.0
 
 First public release.

@@ -1,4 +1,4 @@
-# YayNay (行不行)
+# YayNay
 
 **For people who run several agents and bots in [Orca](https://github.com/stablyai/orca).**
 Their questions end up scattered across tabs and chats. YayNay puts them on one page: your agents are asking. Yay or nay?

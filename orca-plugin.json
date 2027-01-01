@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "yaynay",
   "name": "YayNay",
-  "version": "1.0.0",
-  "description": "Your agents are asking. Yay or nay? One page for the questions your bots ask, the sessions waiting on you and your to-dos. 中文：行不行——AI 问你行不行，点一下就回。",
+  "version": "1.0.1",
+  "description": "Your agents are asking. Yay or nay? One page for the questions your bots ask, the sessions waiting on you and your to-dos. In English and Chinese.",
   "license": "MIT",
   "engines": {
     "orca": ">=1.4.328"
@@ -39,8 +39,8 @@
     },
     {
       "path": "assets/5-chinese.png",
-      "alt": "行不行 home page with the Chinese interface",
-      "caption": "中文界面"
+      "alt": "YayNay home with the Chinese interface",
+      "caption": "Also in Chinese"
     }
   ],
   "capabilities": [
