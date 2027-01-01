@@ -7,11 +7,15 @@ Their questions end up scattered across tabs and chats. YayNay puts them on one 
 
 ![Answering a bot's question with one click, then moving a to-do on the board](assets/demo.gif)
 
-```sh
-orca plugin install yoitao-ai/yaynay
-```
+### [Install from the Orca plugin directory →](https://orca.dev/plugins/yoitao-ai/yaynay)
 
-Or in the app: **Settings → Plugins**, add `yoitao-ai/yaynay`, then approve its permissions. Open it from the status bar item or the command **YayNay: Open**.
+Click **Open in Orca** there, then approve its permissions. Open it from the status bar item or the command **YayNay: Open**.
+
+Already added the community catalog? Search for **YayNay** in **Settings → Plugins**, or run:
+
+```sh
+orca plugin install yoitao-ai.yaynay
+```
 
 Nothing to show yet? Press **See a sample** on the first screen. It is made-up data, and nothing you click there is sent anywhere.
 

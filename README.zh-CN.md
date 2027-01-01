@@ -7,11 +7,15 @@
 
 ![点一下回答 bot 的问题，再到看板上拖一张待办](assets/demo.gif)
 
-```sh
-orca plugin install yoitao-ai/yaynay
-```
+### [到 Orca 插件目录安装 →](https://orca.dev/plugins/yoitao-ai/yaynay)
 
-或者在应用里：**Settings → Plugins**，添加 `yoitao-ai/yaynay`，批准权限。点状态栏里的 YayNay，或用命令 **YayNay: Open** 打开。
+在那一页点 **Open in Orca**，再批准权限。装好后点状态栏里的 YayNay，或用命令 **YayNay: Open** 打开。
+
+已经加过社区目录？在 **Settings → Plugins** 里搜 **YayNay**，或者运行：
+
+```sh
+orca plugin install yoitao-ai.yaynay
+```
 
 还没有内容？第一屏点**看示例**。里面全是现编的数据，点什么都不会发出去。
 
