@@ -1,11 +1,11 @@
 # 行不行（YayNay）
 
 **给在 [Orca](https://github.com/stablyai/orca) 里同时开好几个 Agent 和 bot 的人。**
-它们问你的话散在一堆标签和对话里。行不行把这些放到一页上：AI 问你行不行，点一下就回。
+它们问你的话散在一堆标签和对话里。行不行把这些放到一页上，谁在问、问什么，一眼看完。
 
 [English](README.md)
 
-![点一下回答 bot 的问题，再到看板上拖一张待办](assets/demo.gif)
+![先答 bot 的问题，bot 没认就去 Orca 里答，再到看板上拖一张待办](assets/demo.gif)
 
 ### [到 Orca 插件目录安装 →](https://orca.dev/plugins/yoitao-ai/yaynay)
 

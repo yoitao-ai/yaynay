@@ -64,6 +64,10 @@ test('发出后：2 分钟内还是刚答过；满 2 分钟、bot 又有动静�
     }
     state.board.view = 'board'
     assert.ok(boardPage('').includes('bot 还没认'))
+    assert.ok(!boardPage('').includes('khint'), '没有能点建议的卡，不说那句')
+    // 有两张能点建议的卡：整个区也只说一次。
+    for (const n of data.needs.filter((n: any) => n.state === 'open')) n.decisions = [{ question: '发不发？', multi: false, replies: [{ label: '发', recommended: true }] }]
+    assert.equal(boardPage('').split('点建议是发消息').length - 1, 1)
     // 只发一次的规则不变。
     assert.equal((await w.call('answer', { uid: 'old', number: 7, botId: BOT, questionId: 'q', answers: ['发'] })).ok, false)
   } finally {

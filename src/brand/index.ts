@@ -4,7 +4,7 @@ export const BRAND = {
   name: 'YayNay',
   nameZh: '行不行',
   slogan: 'Your agents are asking. Yay or nay?',
-  sloganZh: 'AI 问你行不行，点一下就回',
+  sloganZh: 'AI 问你行不行，都在这一页',
   /** 主目录下的数据目录。 */
   dir: '.yaynay',
   /** 整页标签对应的占位文件名，标签上显示的就是它。 */

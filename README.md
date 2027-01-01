@@ -5,7 +5,7 @@ Their questions end up scattered across tabs and chats. YayNay puts them on one 
 
 [中文说明](README.zh-CN.md)
 
-![Answering a bot's question with one click, then moving a to-do on the board](assets/demo.gif)
+![Answering a bot's question, then opening it in Orca when the bot hasn't accepted the reply, and moving a to-do on the board](assets/demo.gif)
 
 ### [Install from the Orca plugin directory →](https://orca.dev/plugins/yoitao-ai/yaynay)
 

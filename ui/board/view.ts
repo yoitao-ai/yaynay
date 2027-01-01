@@ -42,7 +42,7 @@ function ask(n: Need): string {
     `<button class="oth" data-act="full" data-uid="${uid}" aria-expanded="${state.boardNeed === n.uid}">${reply ? t.board.other : t.board.options}</button>`,
     orcaButton(n, 'oth')
   ].join('')
-  return `<article class="kask" style="--c:${colorOf(n.groupKey)}"><div class="who">${icon(groupOf(n.groupKey), 24)}<span class="one">${esc(n.bot)}</span><span class="num">${t.needs.waited(waitedFor(n.at))}</span></div><p>${esc(n.decisions[draftOf(draftKey(n)).step]?.question || n.title)}</p><div class="act">${act}</div>${reply && !said ? `<small>${t.needs.viaHint}</small>` : ''}</article>`
+  return `<article class="kask" style="--c:${colorOf(n.groupKey)}"><div class="who">${icon(groupOf(n.groupKey), 24)}<span class="one">${esc(n.bot)}</span><span class="num">${t.needs.waited(waitedFor(n.at))}</span></div><p>${esc(n.decisions[draftOf(draftKey(n)).step]?.question || n.title)}</p><div class="act">${act}</div></article>`
 }
 
 function needsStrip(): string {
@@ -50,9 +50,11 @@ function needsStrip(): string {
   if (!list.length) return ''
   const all = state.open.has('board:needs')
   const full = list.find((n) => n.uid === state.boardNeed)
+  // 整个区只说一次；展开的大卡自己带着这句时就不重复。
+  const hint = list.some((n) => suggestion(n) && !stuck(n)) && (!full || stuck(full))
   return `<section class="needs"><div class="khd"><h2>${t.needs.yourTurn}</h2><span class="need num">${list.length}</span>${
     list.length > 1 ? `<button class="kmore${list.length > 3 ? '' : ' narrow'}" data-act="needsAll">${all ? t.board.collapse : t.board.allCount(list.length)}</button>` : ''
-  }</div><div class="strip${all ? ' all' : ''}">${(all ? list : list.slice(0, 3)).map(ask).join('')}</div>${
+  }</div><div class="strip${all ? ' all' : ''}">${(all ? list : list.slice(0, 3)).map(ask).join('')}</div>${hint ? `<small class="khint">${t.needs.viaHint}</small>` : ''}${
     full ? `<div class="kfull">${nowCard(full)}<button class="lnk" data-act="full" data-uid="${esc(full.uid)}">${t.board.collapseCard}</button></div>` : ''
   }</section>`
 }
