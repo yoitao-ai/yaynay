@@ -105,8 +105,8 @@ test('日志的每个接口返回里都没有 undefined 字段', async () => {
 
 test('B06 B08 README 两种语言都照实写：发出后那一瞬间的默认路由、缓存的是整条事项、读取频率', async () => {
   for (const [file, words] of [
-    ['README.md', ['checked again right before sending', 'home chat', 'complete item records', 'about once a minute', 'about every 15 seconds', 'more often']],
-    ['README.zh-CN.md', ['发出前会再检查一次', '主对话', '完整的事项记录', '大约每分钟一次', '约 15 秒一次', '更频繁']]
+    ['README.md', ['Checked before sending', 'home chat', 'complete item records', 'about once a minute', 'about every 15 seconds', 'more often']],
+    ['README.zh-CN.md', ['发之前再查一次', '主对话', '完整的事项记录', '大约每分钟一次', '约 15 秒一次', '更频繁']]
   ] as const) {
     const text = await readFile(new URL(`../../${file}`, import.meta.url), 'utf8')
     for (const word of words) assert.ok(text.includes(word), `${file}: ${word}`)

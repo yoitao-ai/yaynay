@@ -1,4 +1,7 @@
 export default {
+  inOrca: '去 Orca 里答',
+  viaHint: '点建议是发消息，bot 可能再问一遍；去 Orca 里答才算数。',
+  unheard: (said: string) => `你答了“${said}”，bot 还没认。去 Orca 里点一下。`,
   yourTurn: '等你拍板',
   upNext: '接下来',
   nothing: '没有要拍板的事',
@@ -29,7 +32,7 @@ export default {
   justAnswered: '刚答过',
   picked: (said: string) => `已选：${said}`,
   sent: (said: string) => `已发给 bot：${said}。等它处理；bot 可能会再向你确认一次`,
-  unsure: (said: string) => `你答过「${said}」，但不确定有没有发到。请打开对话确认`,
+  unsure: (said: string) => `你答了“${said}”，不确定有没有送到。去 Orca 里答最稳。`,
   waitingSessions: '停下等你的会话',
   undone: '已撤销，没有发送',
   tooLate: '来不及了，已经发出'

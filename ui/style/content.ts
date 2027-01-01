@@ -40,6 +40,8 @@ h2{font-size:17px;font-weight:600;line-height:1.3;margin:0}
 .foot button[data-act=chat]:hover{text-decoration-color:#fff}
 .foot button[data-act=later]{color:rgba(255,255,255,.76);text-decoration-color:rgba(255,255,255,.4)}
 .foot button[data-act=later]:hover,.foot button[data-act=later]:focus-visible{color:#fff;text-decoration-color:#fff}
+.now .said{margin:16px 0 0;font-weight:500;overflow-wrap:anywhere}
+.now .via{display:flex;flex-wrap:wrap;gap:2px 10px;margin:9px 0 0;font-size:12.5px;color:rgba(255,255,255,.85)}.now .via button{color:#fff;font-weight:600;text-decoration:underline 1px;text-underline-offset:4px}
 /* 通用一行 */
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;padding:0 18px}
 .row>.bd{padding:10px 0;min-width:0}.row>.tr{font-size:12.5px;color:var(--soft);white-space:nowrap}

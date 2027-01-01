@@ -2,6 +2,8 @@
 import { BRAND } from '../../brand/index.ts'
 
 export default {
+  openFailed: (n: string) => `Couldn’t open the item. Look for item ${n} in Orca.`,
+  openedChatInstead: 'Couldn’t open the item, so here’s the chat instead.',
   statusNeeds: (n: number) => `Your turn: ${n}`,
   cantOpenGroup: "Can't open this bot or project",
   tabGone: 'That tab is gone',

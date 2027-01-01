@@ -115,6 +115,7 @@ export function createCollector(run: Run, homeDir: string) {
               gist: clean(item.question?.gist || item.question?.text, 200),
               at: item.question?.asked?.at ?? item.updatedAt ?? 0,
               partial: Boolean(item.question?.partiallyAnswered),
+              activityAt: item.lastActivityAt ?? item.updatedAt ?? 0,
               decisions: decisionsOf(item.question)
             }
           })
@@ -142,15 +143,15 @@ export function createCollector(run: Run, homeDir: string) {
       return { groups: built.groups, needs: needsOf(bots), errors, problem, missed }
     },
 
-    /** 状态栏用：等你拍板的事项加停下等你的会话。open 和页面同一口径：答过的不算。读不全返回 null，别显示错的数。 */
-    async needsCount(open: (uid: string, questionId: string) => boolean = () => true): Promise<number | null> {
+    /** 状态栏用：等你拍板的事项加停下等你的会话。waits 和页面同一口径。读不全返回 null，别显示错的数。 */
+    async needsCount(waits: (need: Collected['needs'][number]) => boolean = () => true): Promise<number | null> {
       const errors: string[] = []
       const [bots, trees] = await Promise.all([
         botData(errors, false),
         keep('ps', t.worker.label.tabs, errors, async () => (await run(['worktree', 'ps', '--limit', '1000'])).worktrees as any[], [])
       ])
       const asking = trees.filter((w) => !samePath(w.path, homeDir)).flatMap((w) => w.agents ?? []).filter(askOf)
-      return errors.length ? null : needsOf(bots).filter((n) => open(n.uid, n.questionId)).length + asking.length
+      return errors.length ? null : needsOf(bots).filter(waits).length + asking.length
     },
 
     /** 等正在读的配对电脑读完（成不成都算）。 */

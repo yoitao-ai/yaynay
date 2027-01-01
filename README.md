@@ -23,7 +23,8 @@ Nothing to show yet? Press **See a sample** on the first screen. It is made-up d
 
 ## What it does
 
-- **Your turn**: questions your bots are waiting on. Click a suggested answer or type your own. It is sent after 4 seconds, and you can undo until then. It goes to the chat that asked. Everything is checked again right before sending, and if that chat is closed or the question has changed, nothing is sent. If the chat is closed in the instant after that check, Orca may deliver the answer to the bot's home chat instead; the message quotes the question where it can (cut off if very long), so the bot can tell which one you answered. The question itself can also be updated just after that last check.
+- **Your turn**: every question your bots are waiting on, one card each, with the answers they suggested. Click one, or type your own, and it goes to the chat that asked as a message. It is sent after 4 seconds, and you can undo until then. Orca tells the bot it can't verify who sent that message, so the bot may ask you again, especially before a deploy, a payment or a delete. For those, press **Answer in Orca**: it opens that item, and the answer you give there is official. If the bot hasn't accepted your reply, the question comes back to your list.
+- **Checked before sending**: if the chat is closed or the question has changed, nothing is sent. In the instant after that check Orca may still deliver to the bot's home chat, or the question may be updated; the message quotes the question where it can, so the bot can tell which one you answered.
 - **Sessions waiting on you**: agents that stopped to ask. YayNay takes you there; it does not answer for them.
 - **To-dos and a board**: To do, In progress, Waiting on others, Done. Hand a to-do to a bot or an agent after you confirm. Dragging a bot's card to In progress also asks before telling it anything.
 - **Work log**: the last 7 days of sessions, with an optional AI summary.

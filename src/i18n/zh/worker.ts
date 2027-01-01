@@ -2,6 +2,8 @@
 import { BRAND } from '../../brand/index.ts'
 
 export default {
+  openFailed: (n: string) => `打不开这张事项卡，请在 Orca 里找事项 ${n}。`,
+  openedChatInstead: '打不开这张事项卡，先带你到那段对话。',
   statusNeeds: (n: number) => `等你 ${n}`,
   cantOpenGroup: '打不开这个 bot 或项目',
   tabGone: '这个标签已经不在了',

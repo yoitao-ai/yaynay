@@ -80,6 +80,8 @@ export async function sampleRequest(name: string, input?: any, now = Date.now())
       current()
       changeTodo(input, now)
       return structuredClone(data!.todos)
+    case 'openInOrca':
+      return { message: t.sample.noOrca }
     case 'doneItems':
       return { items: sampleDone(now), errors: [] }
     case 'dispatchOptions':

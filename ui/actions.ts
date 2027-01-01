@@ -211,6 +211,11 @@ export function bindActions(ui: Ui & { relang: () => void; setSample: (on: boole
       })
     } else if (data.act === 'item') {
       return void openItem(data.uid!, data.key!)
+    } else if (data.act === 'orca') {
+      return void attempt(async () => {
+        const { message } = await request<{ message: string }>('openInOrca', { uid: data.uid, number: Number(data.n) })
+        if (message) ui.toast(message)
+      })
     } else if (data.act === 'chat') {
       return void attempt(() => request('chat', { uid: data.uid }))
     } else if (data.act === 'undo') {

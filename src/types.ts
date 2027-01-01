@@ -72,11 +72,17 @@ export type Need = {
   at: number
   partial: boolean
   decisions: Decision[]
-  state: 'open' | 'pending' | 'sent' | 'unknown'
+  /** 事项最近一次动静：发出答复之后又动过，说明 bot 看到了却没认。 */
+  activityAt?: number
+  /** unheard：发出去了，但 bot 还没认。 */
+  state: 'open' | 'pending' | 'sent' | 'unheard' | 'unknown'
   /** pending 时：几毫秒后发出。 */
   sendsIn: number
   answers: string[]
 }
+
+/** 还要主人出面的：页面、状态栏、看板和分组的数都只认它。 */
+export const waitsOwner = (state: Need['state']) => state === 'open' || state === 'unheard' || state === 'unknown'
 
 export type Todo = { id: string; text: string; done: boolean; link: string; at: number; board?: TodoBoard }
 /** changed：页面上看到的那条和现在的对不上，这次没改。 */

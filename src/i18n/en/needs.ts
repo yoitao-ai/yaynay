@@ -1,4 +1,7 @@
 export default {
+  inOrca: 'Answer in Orca',
+  viaHint: 'Suggestions go as a message, so the bot may ask again. Answers in Orca are official.',
+  unheard: (said: string) => `You answered “${said}”. The bot hasn’t accepted it yet, so answer in Orca.`,
   yourTurn: 'Your turn',
   upNext: 'Up next',
   nothing: 'Nothing to decide',
@@ -29,7 +32,7 @@ export default {
   justAnswered: 'Just answered',
   picked: (said: string) => `You picked: ${said}`,
   sent: (said: string) => `Sent to the bot: ${said}. It may check with you once more.`,
-  unsure: (said: string) => `You answered “${said}”, but it may not have arrived. Open the chat to check.`,
+  unsure: (said: string) => `You answered “${said}”, but it may not have arrived. Answer in Orca to be sure.`,
   waitingSessions: 'Sessions waiting on you',
   undone: "Undone. Nothing was sent.",
   tooLate: 'Too late, it’s already sent'

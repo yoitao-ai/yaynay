@@ -1,6 +1,6 @@
 // 页面状态和小工具。
 import { t, type Lang } from '../src/i18n/index.ts'
-import type { BoardPrefs, DoneItem, Group, Need, Snapshot, Tab, Theme } from '../src/types.ts'
+import { waitsOwner, type BoardPrefs, type DoneItem, type Group, type Need, type Snapshot, type Tab, type Theme } from '../src/types.ts'
 
 export type Draft = { step: number; answers: string[]; picked: string[]; text: string; sent?: string }
 export type View = 'home' | 'items' | 'tabs' | 'log' | 'group'
@@ -91,7 +91,7 @@ export const draftOf = (key: string): Draft => (state.drafts[key] ??= { step: 0,
 export function dropSentDrafts(needs: Need[]) {
   for (const n of needs) {
     const d = state.drafts[draftKey(n)]
-    if (n.state === 'sent' && d && d.sent === JSON.stringify([n.answers, d.text, d.picked])) delete state.drafts[draftKey(n)]
+    if ((n.state === 'sent' || n.state === 'unheard') && d && d.sent === JSON.stringify([n.answers, d.text, d.picked])) delete state.drafts[draftKey(n)]
   }
 }
 
@@ -103,10 +103,10 @@ export const unread = () => !state.data!.groups.length && Boolean(state.data!.pr
 /** 有 bot 的事项还一次都没读完（配对电脑在后台读）：空着的地方不能说「没有」。 */
 export const pending = () => state.data!.groups.some((g) => g.unread)
 
-/** 还没答的事项，按界面里的顺序。 */
+/** 还等主人的事项（没答的、答了 bot 没认的、说不清发没发出去的），按界面里的顺序。 */
 export const openNeeds = (groupKey = '') =>
   state.data!.needs
-    .filter((n) => n.state === 'open' && (!groupKey || n.groupKey === groupKey))
+    .filter((n) => waitsOwner(n.state) && (!groupKey || n.groupKey === groupKey))
     .sort((a, b) => (state.rank[a.uid] ?? 0) - (state.rank[b.uid] ?? 0))
 
 export const asking = (g: Group) => g.tabs.filter((t) => t.ask)

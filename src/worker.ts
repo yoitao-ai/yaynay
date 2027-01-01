@@ -15,9 +15,10 @@ import { openAt } from './home.ts'
 import { createLook } from './look/store.ts'
 import { askClaude, type Ask } from './log/claude.ts'
 import { createLogHandlers } from './log/handlers.ts'
-import { jumpTo, openChat, openWindow, type Host } from './jump.ts'
+import { jumpTo, openCard, openChat, openWindow, type Host } from './jump.ts'
+import { openUrl as openWithSystem, type OpenUrl } from './platform/open.ts'
 import { createTodos, type TodoChange } from './todos.ts'
-import type { DispatchRequest, Place, Snapshot, Todos } from './types.ts'
+import { waitsOwner, type DispatchRequest, type Place, type Snapshot, type Todos } from './types.ts'
 
 const STATUS_EVERY_MS = 60_000
 const HINT_MS = 15_000
@@ -28,10 +29,10 @@ const plain = <T>(value: T): any => JSON.parse(JSON.stringify(value))
 let stop = () => {}
 
 /** 测试时换掉对外的东西；Orca 只传第一个参数。 */
-export type Deps = { run?: Run; ask?: Ask; copy?: Copy; dir?: string; hasClaude?: () => boolean; locale?: string }
+export type Deps = { run?: Run; ask?: Ask; copy?: Copy; dir?: string; hasClaude?: () => boolean; locale?: string; openUrl?: OpenUrl }
 
 export default function activate(orca: OrcaWorkerApi, deps: Deps = {}) {
-  const { run = runOrca, ask = askClaude, copy = copyText, dir = dataDir(), hasClaude } = deps
+  const { run = runOrca, ask = askClaude, copy = copyText, dir = dataDir(), hasClaude, openUrl = openWithSystem } = deps
   const host: Host = (method, params) =>
     orca.host.call(method, params).catch((error) => {
       throw (error as { code?: string }).code === 'capability_denied' ? new Error(t.worker.denied((error as Error).message)) : error
@@ -59,7 +60,7 @@ export default function activate(orca: OrcaWorkerApi, deps: Deps = {}) {
   }
   async function refreshStatus() {
     const stateOf = await answerer.states().catch(() => null)
-    const next = await collector.needsCount((uid, question) => !stateOf || stateOf(uid, question).state === 'open').catch(() => null)
+    const next = await collector.needsCount((n) => !stateOf || waitsOwner(stateOf(n.uid, n.questionId, n.activityAt).state)).catch(() => null)
     if (next === null) return
     count = next
     await paint()
@@ -120,13 +121,13 @@ export default function activate(orca: OrcaWorkerApi, deps: Deps = {}) {
       collector.collect(),
       answerer.states().catch((error) => {
         sentError = t.worker.answersUnreadable(error.message)
-        return () => ({ state: 'open' as const, sendsIn: 0, answers: [] })
+        return (_uid: string, _question: string, _activityAt?: number) => ({ state: 'open' as const, sendsIn: 0, answers: [] })
       }),
       todos.read().catch((error): Todos => ({ todos: [], warning: t.worker.todosUnreadable(error.message) }))
     ])
-    const needs = data.needs.map((n) => ({ ...n, ...stateOf(n.uid, n.questionId) }))
+    const needs = data.needs.map((n) => ({ ...n, ...stateOf(n.uid, n.questionId, n.activityAt) }))
     if (!data.errors.length) {
-      count = needs.filter((n) => n.state === 'open').length + data.groups.reduce((a, g) => a + g.tabs.filter((t) => t.ask).length, 0)
+      count = needs.filter((n) => waitsOwner(n.state)).length + data.groups.reduce((a, g) => a + g.tabs.filter((t) => t.ask).length, 0)
       void paint()
     }
     // 缺命令行这类问题每一项都会报错，页面只说一次原因。
@@ -155,7 +156,7 @@ export default function activate(orca: OrcaWorkerApi, deps: Deps = {}) {
     const saved = await cache.read()
     if (!saved) return null
     const [stateOf, list, painted, starts] = await Promise.all([answerer.states(), todos.read(), look.paint(saved.groups, false), starter.views()])
-    const needs = saved.needs.map((n) => ({ ...n, ...stateOf(n.uid, n.questionId) }))
+    const needs = saved.needs.map((n) => ({ ...n, ...stateOf(n.uid, n.questionId, n.activityAt) }))
     return { ...saved, needs, look: painted, todos: list, starts, now: Date.now(), stale: true, errors: [] }
   }
 
@@ -191,6 +192,7 @@ export default function activate(orca: OrcaWorkerApi, deps: Deps = {}) {
     const { uid, questionId } = input as { uid: string; questionId: string }
     return { ok: answerer.undo(uid, questionId) }
   })
+  orca.panels.handle('openInOrca', async (input) => ({ message: await openCard(run, openUrl, String((input as any).uid), Number((input as any).number), orca.log) }))
   orca.panels.handle('start', (input) => starter.submit(input as unknown as StartRequest))
   orca.panels.handle('startUndo', (input) => ({ ok: starter.undo(String((input as any).uid)) }))
   orca.panels.handle('doneItems', async () => plain(await finished.read(await collector.bots())))

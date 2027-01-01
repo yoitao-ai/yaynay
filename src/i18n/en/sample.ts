@@ -35,6 +35,7 @@ export default {
   log: ['Rounded cart totals once', 'Drafted the FAQ', 'Comparing delivery providers'],
   logSays: ['Tests pass. The total now rounds once, at the end.', 'The opening-hours FAQ draft is ready to read.', 'One quote is in. Still waiting on the other.'],
   summary: 'The cart rounding bug is fixed and the FAQ draft is ready.\n\nDone\n- bakery-shop fixed the cart total rounding\n- Writer drafted the opening-hours FAQ\n\nStill going\n- Planner is comparing delivery providers\n\nNeeds your call\n- Planner asks whether to ship the spring menu page on Monday',
+  noOrca: 'This is a sample. For real questions, it opens the item in Orca.',
   noOpen: 'This is a sample, so there’s nothing to open',
   server: 'Laptop'
 }

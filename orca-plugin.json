@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "yaynay",
   "name": "YayNay",
-  "version": "1.0.1",
-  "description": "Your agents are asking. Yay or nay? One page for the questions your bots ask, the sessions waiting on you and your to-dos. In English and Chinese.",
+  "version": "1.0.2",
+  "description": "Your agents are asking. Yay or nay? One page for bot questions, sessions waiting on you, to-dos and a 7-day work log. Send a quick reply, or jump to the item in Orca to make it official. English and Chinese.",
   "license": "MIT",
   "engines": {
     "orca": ">=1.4.328"
@@ -20,7 +20,7 @@
     {
       "path": "assets/1-your-turn.png",
       "alt": "YayNay home: a question from a bot with suggested answers, and the queue of things waiting for you",
-      "caption": "Your turn: answer a bot with one click"
+      "caption": "Your turn: send a quick reply, or answer in Orca"
     },
     {
       "path": "assets/2-board.png",
@@ -30,7 +30,7 @@
     {
       "path": "assets/3-log.png",
       "alt": "Work log for the last seven days with an AI summary",
-      "caption": "Work log and an optional AI summary"
+      "caption": "Seven days of work, with an optional AI summary"
     },
     {
       "path": "assets/4-light.png",

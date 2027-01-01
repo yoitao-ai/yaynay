@@ -24,7 +24,7 @@ export default String.raw`
 .kask p{margin:0;font-size:17px;font-weight:600;line-height:1.35;flex:1;overflow-wrap:anywhere}
 .kask .act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px}
 .kask .yes{background:#fff;color:#1a2029;border-radius:10px;padding:7px 13px;font-weight:600;font-size:14px;overflow-wrap:anywhere}.kask .yes small{font-weight:400;color:#56606e;margin-left:7px;font-size:12px}
-.kask .oth{text-decoration:underline 1px rgba(255,255,255,.55);text-underline-offset:4px}
+.kask .oth{text-decoration:underline 1px rgba(255,255,255,.55);text-underline-offset:4px}.kask small{font-size:12px;color:rgba(255,255,255,.85)}.kask .yes small{color:#56606e}
 .kfull{margin-top:12px;max-width:640px}.kfull>.lnk{margin:8px 2px 0}
 .ktabs{display:none}
 .kcols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;align-items:start}

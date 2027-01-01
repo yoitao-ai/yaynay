@@ -9,8 +9,11 @@ import { createOnce, UNDO_MS } from './send/once.ts'
 
 export { UNDO_MS }
 
+/** 发出去这么久事项还挂着，就算 bot 还没认。 */
+export const GRACE_MS = 120_000
+
 export type AnswerRequest = { uid: string; questionId: string; botId: string; number: number; answers: string[] }
-export type AnswerState = { state: 'open' | 'pending' | 'sent' | 'unknown'; sendsIn: number; answers: string[] }
+export type AnswerState = { state: 'open' | 'pending' | 'sent' | 'unheard' | 'unknown'; sendsIn: number; answers: string[] }
 type Sent = { at: number; answers: string[]; unsure?: boolean }
 
 const clip = (text: string) => text.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, 1000)
@@ -67,14 +70,18 @@ export function createAnswerer(options: { run: Run; dir: string; onDone?: (note:
 
     undo: (uid: string, questionId: string): boolean => once.undo(keyOf(uid, questionId)),
 
-    async states(): Promise<(uid: string, questionId: string) => AnswerState> {
+    /** 只对仍在 needs_you 的事项问；activityAt 是它最近一次动静。 */
+    async states(): Promise<(uid: string, questionId: string, activityAt?: number) => AnswerState> {
       const log = await once.load()
-      return (uid, questionId) => {
+      return (uid, questionId, activityAt = 0) => {
         const key = keyOf(uid, questionId)
         const waiting = once.waiting(key)
         if (waiting) return { state: 'pending', sendsIn: Math.max(0, waiting.due - Date.now()), answers: waiting.data }
         const sent = log[key]
-        if (sent) return { state: sent.unsure ? 'unknown' : 'sent', sendsIn: 0, answers: sent.answers }
+        if (sent) {
+          const unheard = activityAt > sent.at || Date.now() - sent.at >= GRACE_MS
+          return { state: sent.unsure ? 'unknown' : unheard ? 'unheard' : 'sent', sendsIn: 0, answers: sent.answers }
+        }
         return { state: 'open', sendsIn: 0, answers: [] }
       }
     },

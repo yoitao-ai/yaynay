@@ -3,7 +3,7 @@ import { t } from '../../src/i18n/index.ts'
 import type { Need } from '../../src/types.ts'
 import { dispatchForm, dispatchLine } from '../dispatch.ts'
 import { DAY, ago, draftKey, draftOf, esc, groupOf, openNeeds, pending, state, unread, waitedFor } from '../state.ts'
-import { answeredBox, nowCard } from '../views/needs.ts'
+import { nowCard, orcaButton, stuck } from '../views/needs.ts'
 import { colorOf, fold, head, icon, openItem } from '../views/parts.ts'
 import { linkTag, orphans, todoRow, was } from '../views/todos.ts'
 import { cards, canStart, suggestion, type Bot, type Card, type Col, type Mine } from './model.ts'
@@ -35,25 +35,26 @@ function showMenu(): string {
 function ask(n: Need): string {
   const reply = suggestion(n)
   const uid = esc(n.uid)
-  const act = [
+  const said = stuck(n)
+  const act = said ? `<span>${esc(said)}</span>${n.server ? `<span>${esc(t.board.answerThere(n.server))}</span>` : orcaButton(n, 'yes')}` : [
     reply ? `<button class="yes" data-act="suggest" data-uid="${uid}" data-key="${esc(draftKey(n))}" data-q="${esc(n.questionId)}" data-o="${esc(reply.label)}">${esc(reply.label)}<small>${t.needs.recommended}</small></button>` : '',
     n.server ? `<span>${esc(t.board.answerThere(n.server))}</span>` : '',
-    `<button class="oth" data-act="full" data-uid="${uid}" aria-expanded="${state.boardNeed === n.uid}">${reply ? t.board.other : t.board.options}</button>`
+    `<button class="oth" data-act="full" data-uid="${uid}" aria-expanded="${state.boardNeed === n.uid}">${reply ? t.board.other : t.board.options}</button>`,
+    orcaButton(n, 'oth')
   ].join('')
-  return `<article class="kask" style="--c:${colorOf(n.groupKey)}"><div class="who">${icon(groupOf(n.groupKey), 24)}<span class="one">${esc(n.bot)}</span><span class="num">${t.needs.waited(waitedFor(n.at))}</span></div><p>${esc(n.decisions[draftOf(draftKey(n)).step]?.question || n.title)}</p><div class="act">${act}</div></article>`
+  return `<article class="kask" style="--c:${colorOf(n.groupKey)}"><div class="who">${icon(groupOf(n.groupKey), 24)}<span class="one">${esc(n.bot)}</span><span class="num">${t.needs.waited(waitedFor(n.at))}</span></div><p>${esc(n.decisions[draftOf(draftKey(n)).step]?.question || n.title)}</p><div class="act">${act}</div>${reply && !said ? `<small>${t.needs.viaHint}</small>` : ''}</article>`
 }
 
 function needsStrip(): string {
   const list = state.who === 'me' ? [] : openNeeds()
-  const unsure = state.who === 'me' ? '' : answeredBox('', 'unknown')
-  if (!list.length) return unsure ? `<section class="needs">${unsure}</section>` : ''
+  if (!list.length) return ''
   const all = state.open.has('board:needs')
   const full = list.find((n) => n.uid === state.boardNeed)
   return `<section class="needs"><div class="khd"><h2>${t.needs.yourTurn}</h2><span class="need num">${list.length}</span>${
     list.length > 1 ? `<button class="kmore${list.length > 3 ? '' : ' narrow'}" data-act="needsAll">${all ? t.board.collapse : t.board.allCount(list.length)}</button>` : ''
   }</div><div class="strip${all ? ' all' : ''}">${(all ? list : list.slice(0, 3)).map(ask).join('')}</div>${
     full ? `<div class="kfull">${nowCard(full)}<button class="lnk" data-act="full" data-uid="${esc(full.uid)}">${t.board.collapseCard}</button></div>` : ''
-  }${unsure}</section>`
+  }</section>`
 }
 
 const dayStart = (at: number) => new Date(at).setHours(0, 0, 0, 0)
